@@ -1,0 +1,10 @@
+# เปิดใช้งาน mod_rewrite
+RewriteEngine On
+
+# ตรวจสอบว่าชื่อ host เป็น inflight.fuji.co.th หรือ www.inflight.fuji.co.th
+RewriteCond %{HTTP_HOST} ^(www\.)?inflight\.fuji\.co\.th$ [NC]
+
+#RewriteCond %{HTTPS} off
+
+# ทำการ redirect ไปยัง https://www.fuji.co.th พร้อม path/query string เดิม
+RewriteRule ^(.*)$ https://www.fuji.co.th/$1 [R=301,L]
